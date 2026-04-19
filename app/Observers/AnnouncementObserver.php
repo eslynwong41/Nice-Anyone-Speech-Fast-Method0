@@ -14,19 +14,28 @@ class AnnouncementObserver
      * @param  \App\Models\Announcement  $announcement
      * @return void
      */
+use App\Models\User;
+use App\Models\AnnouncementLog;
+
+class AnnouncementObserver
+{
     public function created(Announcement $announcement): void
     {
-        // Get all users (customers)
-        $users = User::all();
+        $users = User::orderBy('id')->get();
+
+        // 👇 check if THIS is the first announcement
+        $isFirstAnnouncement = Announcement::count() === 1;
 
         foreach ($users as $user) {
+
             AnnouncementLog::create([
                 'user_id' => $user->id,
                 'announcement_id' => $announcement->id,
-                'status' => 0, // unread
+                'status' => ($isFirstAnnouncement && $user->id == $users->first()->id) ? 1 : 0,
             ]);
         }
     }
+}
     /**
      * Handle the Announcement "updated" event.
      *
