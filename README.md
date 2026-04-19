@@ -64,3 +64,4 @@ total time spent = 1hour or less not hard for the quiz just maybe need time to e
 mainly is using in set up db in my local
 AI (claude) is use to check my code izit got bugs or error and (Chatgpt for the announcementobserver part cause long time no use it so not sure the correct way to use)
 
+Thank you for your time and hopefully will get a good news from your end
